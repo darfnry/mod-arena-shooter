@@ -1,0 +1,3 @@
+// Quartz resources
+// 201: game cover art shown on the loader's library card (JPEG/PNG, decoded with GDI+).
+201 RCDATA "src/assets/cover.jpg"

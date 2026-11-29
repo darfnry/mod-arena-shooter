@@ -29,3 +29,6 @@ A clean **3D Third-Person Shooter Sandbox** built on **Unity 6 (`6000.6.11f1`) +
 2. Clone this repo, then in Unity Hub choose **Add → Add project from disk** and pick the cloned folder.
 3. The first open re-imports assets and rebuilds the `Library/` folder, which takes a few minutes.
 4. Open `Assets/Scenes/SandboxArena.unity` and press Play, or build with **ModArena → Build Windows Standalone** (`Assets/Editor/ProjectBuilder.cs`).
+
+## Quartz Overlay
+`src/` contains **Quartz**, an external C++ Win32 overlay for the game (ESP, radar and the in-game menu). Build it with `build.bat` (MinGW-w64 `g++`). See [QUARTZ.md](QUARTZ.md) for details.

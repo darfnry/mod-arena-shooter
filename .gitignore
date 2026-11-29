@@ -34,3 +34,9 @@ crashlytics-build.properties
 
 # Build logs
 unity_build.log
+
+# Quartz build output / local settings
+*.o
+/Quartz.exe
+/Quartz.ini
+/Quartz_Aim.ini
