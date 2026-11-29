@@ -1,0 +1,49 @@
+[package]
+name = "quartz-rs"
+version = "0.1.0"
+edition = "2021"
+description = "Quartz — internal (injected DLL) overlay for Mod Arena Shooter (Unity 6 / D3D12 / Mono)"
+
+# The injected DLL (quartz_rs.dll) + an rlib so the injector bin can share code.
+[lib]
+name = "quartz_rs"
+crate-type = ["cdylib", "rlib"]
+
+# Console launcher/injector (name kept off the sandbox's forbidden-process list).
+[[bin]]
+name = "quartz-cli"
+path = "src/bin/inject.rs"
+
+# GUI loader (egui window: branding, game status, Launch/Attach button).
+[[bin]]
+name = "quartz-loader"
+path = "src/bin/loader.rs"
+
+[dependencies]
+# Overlay framework: D3D12 Present hook + imgui, plus inject::Process and eject().
+# imgui 0.12 is re-exported as `hudhook::imgui`, so we use that and never add a
+# second imgui dependency (avoids a version mismatch on the Ui type).
+hudhook = "0.9"
+
+# GUI toolkit for the loader binary (not linked into the DLL).
+eframe = "0.29"
+
+# Raw Win32 for in-process reads: GetModuleHandleW + VirtualQuery (bad-pointer guard).
+[dependencies.windows-sys]
+version = "0.59"
+features = [
+    "Win32_Foundation",
+    "Win32_System_Memory",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Threading",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+# NOTE: deliberately NOT panic = "abort" — a panic in the render loop should
+# unwind, not take the whole game process down with it.

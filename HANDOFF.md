@@ -3,11 +3,13 @@
 ## Overview
 - **Project Path:** `C:\Users\dario\.gemini\antigravity\scratch\mod-arena-shooter`
 - **Engine:** Unity `6000.6.11f1` (Unity 6) with Universal Render Pipeline (URP) & C# (Mono).
-- **Standalone Build:** `Build\ModArenaShooter.exe` (Desktop shortcut: `ModArenaShooter.lnk`).
-- **Current State:** Clean 3D Third-Person Shooter Sandbox with **all built-in mods removed** and a **persistent `[ESC]` Pause & Settings Menu** ready for new features/mods to be added.
+- **Standalone Build:** `Build\ModArenaShooter.exe` (with EAC launcher `Build\EACLauncher.exe` and `Build\EOSBootstrapper.exe`; Desktop shortcut: `ModArenaShooter.lnk`).
+- **Anti-Cheat:** Official **EOS Plugin (`com.playeveryware.eos` v6.3.0)** with **Easy Anti-Cheat** enabled (`etc\config\eos_plugin_tools_config.json`, `Assets\StreamingAssets\EOS\`).
+- **Current State:** Clean 3D Third-Person Shooter Sandbox with **all built-in mods removed**, a **persistent `[ESC]` Pause & Settings Menu**, and **EOS Easy Anti-Cheat** build pipeline + runtime status service integrated.
 
 ## Key Scripts
-- `Assets/Scripts/Core/GameBootstrap.cs` — Auto-bootstraps lighting, arena, player, camera, weapons, settings, wave spawner, and HUD at runtime (`RuntimeInitializeOnLoadMethod`).
+- `Assets/Scripts/Core/GameBootstrap.cs` — Auto-bootstraps lighting, arena, player, camera, weapons, settings, wave spawner, Easy Anti-Cheat service, and HUD at runtime (`RuntimeInitializeOnLoadMethod`).
+- `Assets/Scripts/Core/EasyAntiCheatService.cs` — Initializes `EOSManager` / `AntiCheatClientInterface` when real Epic Dev Portal credentials are present, subscribes to integrity violation callbacks, and tracks EAC launch/session state.
 - `Assets/Scripts/Core/GameSettings.cs` — Persistent `PlayerPrefs` settings (Mouse Sensitivity, ADS Scale, FOV, Invert Y, Shoulder Side, Master Volume, FPS Cap, VSync, Graphics Quality).
 - `Assets/Scripts/Core/HealthAndDamage.cs` — `HealthComponent`, `HitboxZone` (`Head` / `Body` / `Prop`), `CombatTelemetry` (live/peak DPS, kills, crits), and `DamagePopupManager`.
 - `Assets/Scripts/Core/PlayerStats.cs` — Movement & weapon stat multipliers.
@@ -22,7 +24,12 @@
 - `Assets/Scripts/Arena/InteractiveProps.cs` — `JumpPadTrigger`, `SupplyStationPad`, `MovingRailTarget`, `ExplosiveBarrel`.
 - `Assets/Scripts/Arena/EnemyAndWaves.cs` — `EnemyBotAI` (`Striker`, `Rusher`, `Juggernaut`, `Marksman`) and `WaveSpawnerManager` (`F5`–`F8`).
 - `Assets/Scripts/UI/GameHUD.cs` — Tactical HUD + `[ESC]` Pause & Settings Menu + Arena Teleport/Spawner sidebar.
-- `Assets/Editor/ProjectBuilder.cs` — `ModArena.EditorTools.ProjectBuilder.BuildAll` for headless/menu `.exe` builds.
+- `Assets/Editor/ProjectBuilder.cs` — `ModArena.EditorTools.ProjectBuilder.BuildAll` for headless/menu `.exe` builds, `EnsureEOSConfiguration` (EOS/EAC config setup), and EAC artifact verification.
+
+## Easy Anti-Cheat Notes
+- Replace placeholder EOS credentials in **EOS Plugin → EOS Configuration** (`Assets/StreamingAssets/EOS/eos_product_config.json` and `eos_windows_config.json`) before testing live EAC sessions.
+- Put Epic Dev Portal EAC integrity keys (`base_private.key`, `base_certificate.cer`) under `etc/config/eac_certs/` (ignored for `.key` by `.gitignore`) so `BuildAll` signs the build catalog via `anticheat_integritytool.exe`.
+- Install the EAC Windows service once per machine from `Build\EasyAntiCheat\` as Administrator: `.\EasyAntiCheat_EOS_Setup.exe install <ProductID>`. Launch with `Build\EACLauncher.exe` (or `Build\EOSBootstrapper.exe`).
 
 ## Rebuilding `ModArenaShooter.exe`
 ```powershell

@@ -29,6 +29,9 @@ namespace ModArena.Core
             if (GetComponent<ProceduralAudio>() == null)
                 gameObject.AddComponent<ProceduralAudio>();
 
+            if (GetComponent<EasyAntiCheatService>() == null)
+                gameObject.AddComponent<EasyAntiCheatService>();
+
             if (FindAnyObjectByType<Light>() == null)
             {
                 var sunGo = new GameObject("DirectionalSun");

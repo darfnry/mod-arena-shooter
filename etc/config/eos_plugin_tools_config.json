@@ -1,0 +1,11 @@
+{
+  "pathToEACIntegrityTool": "C:\\Users\\dario\\.gemini\\antigravity\\scratch\\mod-arena-shooter\\Packages\\com.playeveryware.eos\\bin~\\EAC\\Windows\\anticheat_integritytool.exe",
+  "pathToEACIntegrityConfig": "C:\\Users\\dario\\.gemini\\antigravity\\scratch\\mod-arena-shooter\\Packages\\com.playeveryware.eos\\Editor\\Platforms\\Standalone\\anticheat_integritytool.cfg",
+  "pathToDefaultCertificate": null,
+  "pathToEACPrivateKey": null,
+  "pathToEACCertificate": null,
+  "pathToEACSplashImage": "C:\\Users\\dario\\.gemini\\antigravity\\scratch\\mod-arena-shooter\\Packages\\com.playeveryware.eos\\PlatformSpecificAssets~\\EOS\\Windows\\EasyAntiCheat\\SplashScreen.png",
+  "bootstrapperNameOverride": "EOSBootstrapper.exe",
+  "useEAC": true,
+  "schemaVersion": "1.0"
+}

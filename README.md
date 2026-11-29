@@ -3,7 +3,17 @@
 A clean **3D Third-Person Shooter Sandbox** built on **Unity 6 (`6000.6.11f1`) + Universal Render Pipeline (URP) + C#**.
 
 ## Quick Launch
-- Build the game (see **Opening the Project** below), then run `Build/ModArenaShooter.exe`. Builds are not stored in the repo.
+- Build the game (see **Opening the Project** below), then launch with Easy Anti-Cheat via `Build/EACLauncher.exe` (or `Build/EOSBootstrapper.exe`, which chains into `EACLauncher.exe`). Direct launch via `Build/ModArenaShooter.exe` runs without the EAC client module loaded.
+
+## Easy Anti-Cheat (EOS) Setup
+The project integrates **Epic Online Services (`com.playeveryware.eos` v6.3.0)** and packages the Easy Anti-Cheat launcher and runtime files into `Build/`.
+1. **Configure Epic Dev Portal Credentials:** Replace the placeholder IDs (`ProductId`, `SandboxId`, `DeploymentId`, `ClientId`, `ClientSecret`) in Unity via **EOS Plugin → EOS Configuration** (stored in `Assets/StreamingAssets/EOS/eos_product_config.json` and `eos_windows_config.json`).
+2. **Add Integrity Signing Keys (for Integrity Catalog):** Place your `base_private.key` and `base_certificate.cer` from the Epic Dev Portal into `etc/config/eac_certs/` (or configure them in **EOS Plugin → Configuration**). Running **ModArena → Build Windows Standalone** will then automatically run `anticheat_integritytool.exe` to sign the build.
+3. **Install EAC Service (first run on Windows):** Open an Administrator terminal in `Build/EasyAntiCheat/` and run:
+   ```powershell
+   .\EasyAntiCheat_EOS_Setup.exe install <ProductID>
+   ```
+   (Replace `<ProductID>` with the 32-character hex `productid` in `Build/EasyAntiCheat/Settings.json`.)
 
 ## Controls
 

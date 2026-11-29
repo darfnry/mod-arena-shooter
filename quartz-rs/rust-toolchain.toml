@@ -1,0 +1,6 @@
+[toolchain]
+# hudhook's own CI/CONTRIBUTING build on nightly + the MSVC ABI. We follow that
+# so we hit the well-tested path (COM / D3D12 interop is best on MSVC).
+channel = "nightly"
+targets = ["x86_64-pc-windows-msvc"]
+profile = "minimal"

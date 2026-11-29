@@ -290,6 +290,27 @@ namespace ModArena.UI
             GUI.Label(new Rect(topBar.x + 12f, topBar.y + 28f, 500f, 20f),
                 "[F5] Toggle Enemy Waves   [F6] Spawn Bot   [F7] Clear Bots   [F8] Reset Dummies & DPS", _labelSmall);
 
+            var eac = EasyAntiCheatService.Instance;
+            if (eac != null)
+            {
+                Color eacBorder = eac.HasIntegrityViolation
+                    ? new Color(1f, 0.25f, 0.25f, 0.9f)
+                    : (eac.IsProtectedSessionActive || eac.IsLaunchedUnderEac
+                        ? new Color(0.22f, 0.92f, 0.52f, 0.75f)
+                        : new Color(0.95f, 0.72f, 0.22f, 0.65f));
+                Rect eacPill = new Rect(20f, 74f, 520f, 24f);
+                DrawOutlineRect(eacPill, new Color(0.06f, 0.08f, 0.12f, 0.82f), eacBorder, 1f);
+                GUI.Label(new Rect(eacPill.x + 12f, eacPill.y + 3f, 496f, 18f),
+                    $"ANTI-CHEAT: {eac.StatusLabel}   |   Product: {eac.ProductIdShort}", _labelSmall);
+
+                if (eac.HasIntegrityViolation)
+                {
+                    Rect alert = new Rect((Screen.width - 620f) * 0.5f, 108f, 620f, 42f);
+                    DrawOutlineRect(alert, new Color(0.45f, 0.06f, 0.08f, 0.95f), new Color(1f, 0.3f, 0.3f, 1f), 2f);
+                    GUI.Label(alert, $"EASY ANTI-CHEAT VIOLATION: {eac.LastViolationMessage}", _labelCenter);
+                }
+            }
+
             Rect tele = new Rect(Screen.width - 250f, 16f, 230f, 78f);
             DrawOutlineRect(tele, new Color(0.06f, 0.08f, 0.12f, 0.85f), new Color(1f, 0.65f, 0.18f, 0.65f), 1.5f);
             GUI.Label(new Rect(tele.x + 12f, tele.y + 6f, 210f, 20f), $"LIVE DPS:  {CombatTelemetry.RollingDps:0.0}  (Peak {CombatTelemetry.PeakDps:0})", _labelBold);
@@ -436,6 +457,15 @@ namespace ModArena.UI
                     }
                 }
             }
+            y += 38f;
+
+            GUI.Label(new Rect(lx, y, lw, 22f), "ANTI-CHEAT PROTECTION", _labelBold);
+            y += 22f;
+            var eacState = EasyAntiCheatService.Instance;
+            string eacSummary = eacState != null
+                ? $"{eacState.StatusLabel}  (Product: {eacState.ProductIdShort} / Deploy: {eacState.DeploymentIdShort})"
+                : "EasyAntiCheatService unavailable";
+            GUI.Label(new Rect(lx, y, lw, 34f), eacSummary, _labelSmall);
 
             // Right Sidebar: Arena Teleport & Enemy Spawner
             Rect side = new Rect(left.xMax + 14f, left.y, 222f, left.height);

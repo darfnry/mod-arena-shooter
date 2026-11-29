@@ -40,3 +40,15 @@ unity_build.log
 /Quartz.exe
 /Quartz.ini
 /Quartz_Aim.ini
+
+# EOS Plugin embedded package & EAC private keys
+/Packages/com.playeveryware.eos/
+/etc/config/eac_certs/*.key
+
+# EOS credentials (ClientSecret / EncryptionKey) - never commit to the public repo
+/Assets/StreamingAssets/EOS/eos_product_config.json
+/Assets/StreamingAssets/EOS/eos_product_config.json.meta
+/Assets/StreamingAssets/EOS/eos_windows_config.json
+/Assets/StreamingAssets/EOS/eos_windows_config.json.meta
+/Assets/Editor/EosCredentials.local.cs
+/Assets/Editor/EosCredentials.local.cs.meta
